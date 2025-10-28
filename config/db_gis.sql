@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 -- Dumping data for table db_gis.users: ~1 rows (approximately)
 INSERT INTO `users` (`id`, `username`, `password`, `role`) VALUES
-	(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+	(1, 'admin', '$2y$10$QV59N1Kqb26MYEDBSXFqseNgNWbf8jqqaPUIq2snVAnUWZollAeOu', 'admin');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
