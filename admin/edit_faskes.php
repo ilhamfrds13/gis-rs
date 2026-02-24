@@ -29,8 +29,17 @@ if ($result->num_rows == 0) {
 
 $data = $result->fetch_assoc();
 
-// Ambil daftar kecamatan unik untuk dropdown
-$qKecamatan = $conn->query("SELECT DISTINCT kecamatan FROM fasilitas_kesehatan WHERE kecamatan IS NOT NULL AND kecamatan<>'' ORDER BY kecamatan ASC");
+// ✅ Daftar kecamatan manual (selalu muncul)
+$list_kecamatan = [
+  'Banda Raya',
+  'Baiturrahman',
+  'Kuta Alam',
+  'Kuta Raja',
+  'Meuraxa',
+  'Syiah Kuala',
+  'Lueng Bata',
+  'Ulee Kareng'
+];
 
 // Proses update data
 if (isset($_POST['update'])) {
@@ -43,14 +52,13 @@ if (isset($_POST['update'])) {
   $kapasitas = $_POST['kapasitas'];
   $kecamatan = $_POST['kecamatan'];
 
-  // Jika ada upload foto baru
   if (!empty($_FILES['foto']['name'])) {
     $target_dir = "../uploads/";
     $foto = time() . "_" . basename($_FILES["foto"]["name"]);
     $target_file = $target_dir . $foto;
     move_uploaded_file($_FILES["foto"]["tmp_name"], $target_file);
   } else {
-    $foto = $data['foto']; // tetap pakai foto lama
+    $foto = $data['foto'];
   }
 
   $stmt = $conn->prepare("UPDATE fasilitas_kesehatan 
@@ -97,11 +105,9 @@ if (isset($_POST['update'])) {
       <label class="form-label">Kecamatan</label>
       <select name="kecamatan" class="form-select" required>
         <option value="">-- Pilih Kecamatan --</option>
-        <?php while($row = $qKecamatan->fetch_assoc()): ?>
-          <option value="<?= $row['kecamatan'] ?>" <?= $data['kecamatan']==$row['kecamatan'] ? 'selected' : '' ?>>
-            <?= $row['kecamatan'] ?>
-          </option>
-        <?php endwhile; ?>
+        <?php foreach ($list_kecamatan as $nama): ?>
+          <option value="<?= $nama ?>" <?= $data['kecamatan']==$nama ? 'selected' : '' ?>><?= $nama ?></option>
+        <?php endforeach; ?>
       </select>
     </div>
 

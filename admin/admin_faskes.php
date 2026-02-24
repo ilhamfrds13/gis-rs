@@ -33,8 +33,17 @@ if ($cari != '') {
 
 $result = $conn->query($query);
 
-// Ambil daftar kecamatan unik untuk dropdown
-$list_kecamatan = $conn->query("SELECT DISTINCT kecamatan FROM fasilitas_kesehatan ORDER BY kecamatan ASC");
+// ✅ Daftar kecamatan tetap (manual)
+$list_kecamatan = [
+  'Banda Raya',
+  'Baiturrahman',
+  'Kuta Alam',
+  'Kuta Raja',
+  'Meuraxa',
+  'Syiah Kuala',
+  'Lueng Bata',
+  'Ulee Kareng'
+];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -58,7 +67,6 @@ $list_kecamatan = $conn->query("SELECT DISTINCT kecamatan FROM fasilitas_kesehat
 <body>
 
 <div class="container">
-  <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h3>⚙️ Kelola Fasilitas Kesehatan</h3>
     <div>
@@ -67,18 +75,15 @@ $list_kecamatan = $conn->query("SELECT DISTINCT kecamatan FROM fasilitas_kesehat
     </div>
   </div>
 
-  <!-- 🔍 Filter -->
   <div class="filter-box">
     <form method="get" class="row g-3 align-items-end">
       <div class="col-md-3">
         <label class="form-label">Kecamatan</label>
         <select name="kecamatan" class="form-select">
           <option value="">-- Semua Kecamatan --</option>
-          <?php while($row = $list_kecamatan->fetch_assoc()): ?>
-            <option value="<?= $row['kecamatan'] ?>" <?= $kecamatan == $row['kecamatan'] ? 'selected' : '' ?>>
-              <?= htmlspecialchars($row['kecamatan']) ?>
-            </option>
-          <?php endwhile; ?>
+          <?php foreach ($list_kecamatan as $nama): ?>
+            <option value="<?= $nama ?>" <?= $kecamatan == $nama ? 'selected' : '' ?>><?= $nama ?></option>
+          <?php endforeach; ?>
         </select>
       </div>
       <div class="col-md-3">
@@ -100,7 +105,6 @@ $list_kecamatan = $conn->query("SELECT DISTINCT kecamatan FROM fasilitas_kesehat
     </form>
   </div>
 
-  <!-- 📋 Tabel Fasilitas -->
   <div class="table-wrapper">
     <table class="table table-bordered table-hover align-middle">
       <thead>
